@@ -1,0 +1,85 @@
+:root { --bs: 600px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #312e2b; color: #fff; font-family: "Segoe UI", system-ui, sans-serif; user-select: none; overflow: hidden; }
+#app { display: flex; gap: 20px; height: 100%; padding: 14px 18px; justify-content: center; align-items: center; }
+#left { display: flex; flex-direction: column; gap: 6px; }
+#boardRow { display: flex; gap: 8px; }
+.player { height: 28px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; padding-left: 36px; }
+.dot { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid #0006; }
+
+#evalbar { position: relative; width: 28px; height: var(--bs); background: #403d39; border-radius: 4px; overflow: hidden; display: flex; }
+#evalWhite { position: absolute; left: 0; right: 0; background: #f0f0f0; transition: height .35s ease; }
+#evalText { position: absolute; left: 0; right: 0; font-size: 11px; font-weight: 700; text-align: center; }
+
+#boardWrap { position: relative; width: var(--bs); height: var(--bs); }
+#board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; height: 100%; border-radius: 4px; overflow: hidden; }
+.sq { position: relative; display: flex; align-items: center; justify-content: center; }
+.sq.light { background: #eeeed2; color: #769656; }
+.sq.dark { background: #769656; color: #eeeed2; }
+.sq.last::before, .sq.sel::before { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 51, .5); }
+.sq.check::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,0,0,.85) 0%, rgba(231,0,0,.5) 40%, rgba(169,0,0,0) 75%); }
+.sq .pc { position: relative; width: 100%; height: 100%; z-index: 2; cursor: grab; }
+.sq .pc svg { width: 100%; height: 100%; display: block; }
+.sq.drag .pc { opacity: .3; }
+.sq .coordR, .sq .coordF { position: absolute; font-size: calc(var(--bs) / 53); font-weight: 700; z-index: 1; }
+.sq .coordR { top: 2px; left: 3px; }
+.sq .coordF { bottom: 1px; right: 3px; }
+.sq .mv { position: absolute; width: 32%; height: 32%; border-radius: 50%; background: rgba(0,0,0,.14); z-index: 3; pointer-events: none; }
+.sq .cap { position: absolute; inset: 0; border-radius: 50%; border: calc(var(--bs) / 80) solid rgba(0,0,0,.14); z-index: 3; pointer-events: none; }
+#ghost { position: fixed; pointer-events: none; z-index: 50; width: calc(var(--bs) / 8); height: calc(var(--bs) / 8); transform: translate(-50%, -50%); }
+#ghost svg { width: 100%; height: 100%; }
+#arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+#promo { position: absolute; z-index: 20; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #262421; padding: 10px; border-radius: 8px; display: flex; gap: 8px; box-shadow: 0 6px 24px #000a; }
+#promo.hidden { display: none; }
+#promo div { width: calc(var(--bs) / 8); height: calc(var(--bs) / 8); background: #eeeed2; border-radius: 6px; cursor: pointer; }
+#promo div:hover { background: #fff; }
+
+#side { width: 340px; height: var(--bs); margin-top: 34px; display: flex; flex-direction: column; gap: 10px; align-self: flex-start; }
+.card { background: #262421; border-radius: 8px; padding: 12px 14px; }
+.card.grow { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.cardHead { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.muted { color: #a09f9c; font-size: 13px; }
+#turnTitle { font-size: 18px; font-weight: 700; }
+
+.bestRow { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid #3a3835; }
+.bestRow:first-child { border-top: 0; }
+.rank { width: 22px; height: 22px; border-radius: 50%; background: #81b64c; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 12px; flex: none; }
+.bestRow:nth-child(2) .rank { background: #5d9be0; }
+.bestMain { flex: 1; min-width: 0; }
+.san { font-size: 20px; font-weight: 700; }
+.pv { font-size: 12px; color: #a09f9c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev { font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: #f0f0f0; color: #222; flex: none; }
+.ev.neg { background: #444; color: #fff; }
+.dp { font-size: 11px; color: #a09f9c; text-align: right; flex: none; width: 46px; }
+
+#moves { overflow-y: auto; flex: 1; font-size: 14px; display: grid; grid-template-columns: 30px 1fr 1fr; align-content: start; row-gap: 2px; }
+#moves .n { color: #8b8987; }
+#moves .m { padding: 1px 6px; border-radius: 3px; }
+#moves .m.cur { background: #484542; }
+
+#buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+button { background: #3d3a37; color: #fff; border: 0; padding: 10px 4px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+button:hover { background: #4b4845; }
+button.on { background: #5d8a3a; }
+
+.tag { min-width: 66px; padding: 3px 0; border-radius: 4px; color: #fff; font-weight: 700; font-size: 12px; text-align: center; flex: none; }
+.dp { width: auto; min-width: 46px; }
+#best .san { font-size: 18px; }
+.bestRow { padding: 6px 0; }
+
+/* ===== mobile / any-screen overrides ===== */
+html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+#app { padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); gap: 14px; }
+#board, .sq { touch-action: none; }
+.sq .pc { cursor: default; }
+button { min-height: 44px; font-size: 14px; }
+/* portrait: stacked, scrolls if needed */
+body:not(.land) #app { flex-direction: column; align-items: center; justify-content: flex-start; overflow-y: auto; gap: 10px; }
+body:not(.land) #left { flex: none; }
+body:not(.land) #side { width: calc(var(--bs) + 36px); height: auto; margin-top: 0; align-self: center; flex: none; }
+body:not(.land) .card.grow { height: 130px; flex: none; }
+/* landscape: board left, panel right */
+body.land #side { width: clamp(240px, 32vw, 380px); overflow-y: auto; }
+body.land .card.grow { min-height: 90px; }
+@media (max-height: 480px) { body.land .card.grow { display: none; } .san { font-size: 16px !important; } .bestRow { padding: 3px 0 !important; } .card { padding: 8px 10px; } #turnTitle { font-size: 15px; } }

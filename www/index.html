@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#312e2b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+<title>Chess Trainer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="left">
+    <div class="player" id="topName"></div>
+    <div id="boardRow">
+      <div id="evalbar"><div id="evalWhite"></div><span id="evalText">0.0</span></div>
+      <div id="boardWrap">
+        <div id="board"></div>
+        <svg id="arrows" viewBox="0 0 800 800"></svg>
+        <div id="promo" class="hidden"></div>
+      </div>
+    </div>
+    <div class="player" id="bottomName"></div>
+  </div>
+
+  <div id="side">
+    <div class="card">
+      <div id="turnTitle">White to move</div>
+      <div id="engineStatus" class="muted">Starting engine…</div>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><b>Move quality</b><span class="muted" id="depthLabel">depth 13</span></div>
+      <div id="best"></div>
+    </div>
+
+    <div class="card grow">
+      <div class="cardHead"><b>Moves</b></div>
+      <div id="moves"></div>
+    </div>
+
+    <div id="buttons">
+      <button id="flipBtn" title="Flip board (F)">⇅ Flip</button>
+      <button id="undoBtn" title="Undo (←)">↶ Undo</button>
+      <button id="arrowBtn" title="Toggle arrows (A)">➚ Arrows</button>
+      <button id="strBtn" title="Engine strength">⚙ Strong</button>
+      <button id="newBtn" title="New game (N)">＋ New</button>
+    </div>
+  </div>
+</div>
+<script src="pieces.js"></script>
+<script src="chess.js"></script>
+<script src="engine-bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
